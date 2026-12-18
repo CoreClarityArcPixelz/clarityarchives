@@ -1,79 +1,68 @@
-export async function handler(event) {
-  // Tillåt bara POST-anrop från din hemsida/guide
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method Not Allowed" };
+async function activateOneClickMission() {
+  const trimmedGoal = userGoalInput.trim();
+  if (!trimmedGoal) {
+    alert("Skriv in ditt mål i rutan först!");
+    const inputEl = document.getElementById('goalInput');
+    if (inputEl) inputEl.focus();
+    return;
   }
 
+  // Skapa en säker nyckel för localStorage (fungerar med å, ä, ö)
+  const cacheKey = `cca_plan_cache_${encodeURIComponent(trimmedGoal.toLowerCase())}`;
+  const cachedPlan = localStorage.getItem(cacheKey);
+
+  // Om planen redan finns sparad lokalt, visa den direkt utan API-anrop
+  if (cachedPlan) {
+    lastGeneratedPlan = cachedPlan;
+    openPlanFullscreen(lastGeneratedPlan);
+    return;
+  }
+
+  if (getUsageCount() >= DAILY_LIMIT) {
+    openPlanFullscreen(
+      "Du har använt dagens 2 studieplaner. Nya platser öppnas automatiskt vid midnatt — välkommen tillbaka då!\n\nYou have used your 2 study plans for today. New spots open automatically at midnight — welcome back then!",
+      0,
+      "DAGENS KVOT ÄR UPPNÅDD (2/2)"
+    );
+    return;
+  }
+
+  const btn = document.getElementById('generatePlanBtn');
+  const fullPrompt = STUDY_PLAN_PROMPT + '"' + trimmedGoal + '"';
+
+  if (btn) btn.disabled = true;
+  showLoadingScreen();
+
   try {
-    const { prompt } = JSON.parse(event.body || "{}");
-    if (!prompt) {
-      return {
-        statusCode: 400,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ error: "Ingen prompt skickades med." }),
-      };
-    }
-
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) {
-      return {
-        statusCode: 500,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ error: "OPENROUTER_API_KEY saknas i Netlify." }),
-      };
-    }
-
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const res = await fetch("/.netlify/functions/generate-plan", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-        "HTTP-Referer": "https://core-clarity-archives.netlify.app",
-        "X-Title": "CORE CLARITY ARCHIVES",
-      },
-      body: JSON.stringify({
-        model: "meta-llama/llama-3.3-70b-instruct:free",
-        messages: [{ role: "user", content: prompt }],
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: fullPrompt })
     });
 
-    // Om dagens 50 gratisanrop på OpenRouter är slut
-    if (response.status === 429) {
-      return {
-        statusCode: 429,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          error:
-            "Dagens kvot för kostnadsfria studieplaner är tyvärr fylld. Nya platser öppnas automatiskt imorgon — välkommen tillbaka då!",
-        }),
-      };
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || "Något gick fel på servern.");
     }
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      return {
-        statusCode: response.status,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          error: data?.error?.message || "Kunde inte nå AI-tjänsten just nu.",
-        }),
-      };
+    lastGeneratedPlan = data.plan || "Inget svar mottogs.";
+    
+    // Spara i localStorage för framtida snabbhämtning
+    try {
+      localStorage.setItem(cacheKey, lastGeneratedPlan);
+    } catch (e) {
+      console.warn("Kunde inte spara i localStorage:", e);
     }
 
-    const text =
-      data?.choices?.[0]?.message?.content || "Inget svar kunde skapas.";
-
-    return {
-      statusCode: 200,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan: text }),
-    };
+    incrementUsageCount();
+    hideLoadingScreen();
+    openPlanFullscreen(lastGeneratedPlan);
+    downloadGeneratedPlan();
+    renderScreen();
   } catch (err) {
-    return {
-      statusCode: 500,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: err.message }),
-    };
+    hideLoadingScreen();
+    openPlanFullscreen("Kunde inte hämta studieplanen: " + err.message, 0, "NÅGOT GICK FEL");
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
