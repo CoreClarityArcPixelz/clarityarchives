@@ -677,7 +677,7 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
     <div class="plan">${formattedPlan}</div>
     <div class="footer">
       <span>© 2026 CORE CLARITY ARCHIVES • coreclarity.arc@gmail.com</span>
-      <a class="btn" href="https://coreclarityarcpixelz.coreclarity-arc.workers.dev/learn2learn.html" target="_blank" rel="noopener noreferrer">Open guide again →</a>
+      <a class="btn" href="${window.location.href}" target="_blank" rel="noopener noreferrer">Open guide again →</a>
     </div>
   </div>
 </body>
@@ -728,7 +728,7 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
    showLoadingScreen();
 
    try {
-     const res = await fetch("https://coreclarityarcpixelz.coreclarity-arc.workers.dev/", {
+     const res = await fetch("/api/generate-plan", {
        method: "POST",
        headers: { "Content-Type": "application/json" },
        body: JSON.stringify({ prompt: fullPrompt })
