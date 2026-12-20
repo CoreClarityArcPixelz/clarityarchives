@@ -8,8 +8,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Missing prompt" });
   }
 
-  const geminiKey = process.env.GEMINI_API_KEY_VERCEL;
-  const openRouterKey = process.env.OPENROUTER_FALLBACK_API_KEY;
+  const geminiKey = process.env.GEMINI_API_VERCEL;
+  const openRouterKey = process.env.OPENROUTER_API_VERCEL;
 
   // 1. Försök med Gemini först
   if (geminiKey) {
