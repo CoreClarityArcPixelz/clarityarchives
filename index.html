@@ -1,1 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Learn 2 Learn // CORE CLARITY ARCHIVES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      background-color: #0F1216; color: #F0F4F8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .archive-surface {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(165deg, #1C242D 0%, #151A21 100%);
+      border: 1px solid rgba(139, 148, 149, 0.35);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(139, 148, 149, 0.25);
+    }
+
+    .brand-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #8B9495;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .logo-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .logo-box {
+      border: 1px solid #C9D1D9;
+      border-radius: 6px;
+      padding: 5px 14px;
+      background: #0F1216;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #F0F4F8;
+      z-index: 2;
+      position: relative;
+    }
+
+    .logo-container::before,
+    .logo-container::after {
+      content: '';
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      height: 1px;
+      background: rgba(88, 166, 255, 0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .logo-container::before { top: 35%; }
+    .logo-container::after { bottom: 35%; }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      gap: 22px;
+      margin: auto 0;
+      padding: 32px 0;
+      width: 100%;
+      max-width: 560px;
+      align-self: center;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: #58A6FF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #F0F4F8;
+      font-size: 3.1rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .hero-card {
+      width: 100%;
+      background: rgba(15, 18, 22, 0.8);
+      border: 1px solid rgba(139, 148, 149, 0.3);
+      border-radius: 16px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #C9D1D9;
+    }
+
+    .hero-card p.en {
+      color: #F0F4F8;
+      font-weight: 600;
+      font-size: 1.04rem;
+    }
+
+    .mid-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.45), transparent);
+      width: 100%;
+      margin: 4px 0;
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .price-main {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #F0F4F8;
+      line-height: 1;
+    }
+
+    .price-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #8B9495;
+      letter-spacing: 0.05em;
+    }
+
+    .buy-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #2F81F7 0%, #1F6FEB 100%);
+      border: 1px solid #58A6FF;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 20px 24px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(47, 129, 247, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .buy-btn:hover,
+    .buy-btn:active {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(47, 129, 247, 0.5);
+    }
+
+    .trust-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #8B9495;
+      letter-spacing: 0.04em;
+    }
+
+    footer {
+      border-top: 1px solid rgba(139, 148, 149, 0.25);
+      padding-top: 16px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-box {
+      border: 1px solid rgba(88, 166, 255, 0.6);
+      border-radius: 6px;
+      padding: 5px 10px;
+      background: rgba(88, 166, 255, 0.05);
+      color: #A5D6FF;
+      text-decoration: none;
+    }
+
+    .contact-link {
+      color: #58A6FF !important;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="archive-surface">
+    <header>
+      <a href="index.html" class="brand-id">CORE CLARITY ARCHIVES</a>
+      <div class="logo-container" aria-label="CCA Logo">
+        <div class="logo-box">CCA</div>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <div class="tag">FIRST RELEASE // FÖRSTA PRODUKTEN</div>
+        <h1>Learn 2 Learn</h1>
+      </div>
+
+      <section class="hero-card">
+        <p class="en">
+          Interactive bilingual study guide (EN & SV side by side) designed to help you learn faster by starting with the end goal and working backward.
+        </p>
+        <p>
+          Interaktiv, tvåspråkig studieguide (EN & SV sida vid sida) som lär dig snabbare genom att börja med slutmålet och arbeta dig bakåt.
+        </p>
+
+        <hr class="mid-divider">
+
+        <div class="price-block">
+          <div class="price-main">~$19 USD</div>
+          <div class="price-sub">ONE-TIME PURCHASE · 197 kr SEK</div>
+        </div>
+
+        <a href="https://buy.stripe.com/dRmbJ12r44AJ3b7cNUebu03" class="buy-btn">GET THE GUIDE NOW →</a>
+
+        <div class="trust-line">INSTANT ACCESS · NO SUBSCRIPTION</div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="om-oss.html" class="footer-box">ABOUT</a>
+          <a href="villkor.html" class="footer-box">TERMS</a>
+          <a href="integritet.html" class="footer-box">PRIVACY</a>
+        </div>
+        <a href="mailto:coreclarity.arc@gmail.com" class="contact-link">SUPPORT</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
 
